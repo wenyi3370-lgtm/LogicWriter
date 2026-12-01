@@ -1,0 +1,2 @@
+# The source manifest hashes the exact bytes of each file.
+backend/data/writing_skills/digital_governance/source/** text eol=lf
