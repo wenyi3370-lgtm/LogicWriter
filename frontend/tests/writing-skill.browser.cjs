@@ -1,0 +1,95 @@
+const {chromium} = require(process.env.LW_PLAYWRIGHT_MODULE || 'playwright');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const output = process.env.LW_SCREENSHOT_DIR || path.resolve(__dirname,'../../.agents/tasks/visual-workspace');
+const base = process.env.LW_TEST_URL || 'http://127.0.0.1:8915';
+// Multi-user beta: every browser profile signs in before the workspace loads.
+async function login(page) {
+  await page.goto(base+'/', {waitUntil:'networkidle'});
+  const gate = page.locator('#authGate');
+  if (!(await gate.isVisible())) return;
+  await page.locator('#authUsername').fill('tester');
+  await page.locator('#authPassword').fill('tester-pass-1');
+  await page.locator('#authSubmit').click();
+  await gate.waitFor({state:'hidden'});
+}
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.LW_BROWSER_EXECUTABLE||undefined});
+ const context=await browser.newContext({viewport:{width:1440,height:1050},locale:'zh-CN'});
+ const marker=await context.request.get(base+'/__frontend_test_session');
+ assert.ok(marker.ok()&&(await marker.json()).isolated);
+ const page=await context.newPage(); const errors=[]; let jobId; let submitted=0; let exported;
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('request',r=>{if(new URL(r.url()).pathname==='/api/v1/export/docx')exported=r.postDataJSON();});
+ page.on('response',async r=>{if(r.request().method()==='POST'&&new URL(r.url()).pathname==='/api/v1/tasks'){submitted++;jobId=(await r.json()).id;}});
+ await login(page);
+ await page.goto(base+'/#write',{waitUntil:'networkidle'});
+ await page.locator('[data-new-writing]').first().click();
+ const title='数字政府转型-skill验收-'+Date.now();
+ await page.locator('#topic').fill(title);
+ await page.locator('#facts').fill('办事指南已经统一。材料来自单案例分析，不能识别因果关系。');
+ await page.locator('#writingSkill').selectOption('digital_governance');
+ await page.locator('#btnRunDemo').click();
+ assert.equal(submitted,0,'bibliography gate must run before model task creation');
+ // The gate opens asynchronously after the prepare round-trip; wait for it.
+ await page.waitForFunction(() => document.getElementById('skillReferencesDetail')?.open === true, null, {timeout:15000});
+ assert.equal(await page.locator('#skillReferencesDetail').getAttribute('open'),'');
+ for(const id of ['dg-008','dg-009','dg-010'])await page.locator(`[data-skill-reference="${id}"]`).check();
+ await page.locator('#skillEvidence').selectOption('case');
+ await page.locator('#skillFormat').selectOption('thesis');
+ await page.locator('details').filter({has:page.locator('#skillConcepts')}).locator('summary').click();
+ await page.locator('#skillConcepts').locator('input[data-skill-concept="数字政府"]').check();
+ await page.locator('#skillStatus').filter({hasText:'3 篇议题文献'}).waitFor();
+ await page.locator('#btnRunDemo').click();
+ await page.locator('#singleExport').waitFor({state:'visible'});
+ const state=await(await context.request.get(base+'/api/v1/tasks/'+jobId)).json();
+ assert.equal(state.result.writing_skill.claim_level,'L0');
+ assert.equal(state.word_export_ready,true);
+ assert.ok((await(await context.request.get(base+'/api/v1/tasks/'+jobId+'/exports')).json()).docx);
+ await page.locator('#edited').fill('当前编辑后的文字。这并不意味着存在因果关系。');
+ await page.locator('#singleExport summary').click();
+ const download=page.waitForEvent('download'); await page.locator('#btnExportSingleDocx').click();
+ assert.match((await download).suggestedFilename(),/\.docx$/);
+ assert.ok(exported.ast.sections[0].nodes[0].text.includes('当前编辑后的文字'));
+ assert.equal(exported.ast.writing_skill.format,'thesis');
+ await page.locator('#singleExport summary').click();
+ // A real UI record is kept with the draft and raises only the recorded level.
+ await page.locator('details').filter({has:page.locator('#skillEvidenceRecords')}).locator('summary').click();
+ await page.locator('[data-skill-action="search"]').click();
+ await page.locator('#skillRecordForm [name="query"]').fill('验收用检索记录，不代表实际查询');
+ await page.locator('#skillRecordForm [name="url"]').fill('https://example.org/test-search');
+ await page.locator('#skillRecordForm button').click();
+ await page.locator('#writingSkillDialog').waitFor({state:'hidden'});
+ await page.locator('#skillStatus').filter({hasText:'检索记录 L1'}).waitFor();
+ await page.locator('[data-nav="drafts"]').click();
+ await page.locator('#draftSearch').fill(title); await page.locator('#allDrafts .draft-row').click();
+ assert.equal(await page.locator('#writingSkill').inputValue(),'digital_governance');
+ assert.equal(await page.locator('[data-skill-reference]:checked').count(),3);
+ assert.equal(await page.locator('#skillFormat').inputValue(),'thesis');
+ await page.locator('#topic').fill(title+'新议题');
+ const before=submitted; await page.locator('#btnRunDemo').click(); assert.equal(submitted,before);
+ await page.waitForFunction(()=>!document.querySelector('#btnRunDemo').hasAttribute('aria-busy'));
+ assert.equal(submitted,before,'changing topic invalidates the old evidence scope');
+ await page.locator('[data-skill-confirm-topic]').click();
+ await page.locator('#skillStatus').filter({hasText:'检索记录 L0'}).waitFor();
+ assert.equal(await page.locator('#skillEvidenceRecords .management-row').count(),0);
+ await page.locator('[data-skill-action="reference"]').click();
+ for (const [name,value] of Object.entries({title:'合成测试题录，不作正式引用',authors:'测试作者',year:'2026',publication:'测试来源',url:'https://example.org/synthetic'})) {
+   await page.locator(`#skillRecordForm [name="${name}"]`).fill(value);
+ }
+ await page.locator('#skillRecordForm button').click();
+ await page.locator('#writingSkillDialog').waitFor({state:'hidden'});
+ assert.equal(await page.locator('[data-skill-reference]:checked').count(),4);
+ await page.locator('[data-skill-remove-reference]').click();
+ assert.equal(await page.locator('[data-skill-reference]:checked').count(),3);
+ await page.screenshot({path:path.join(output,'writing-skill.png'),fullPage:true});
+ await page.locator('#skillWorkbench details').evaluateAll(items=>items.forEach(item=>item.open=false));
+ await page.setViewportSize({width:390,height:844});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await page.locator('#toast').waitFor({state:'hidden'});
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.screenshot({path:path.join(output,'writing-skill-mobile.png'),fullPage:false,animations:'disabled'});
+ assert.deepEqual(errors,[]);
+ console.log('PASS: skill bibliography gate, source selection, evidence declarations, manuscript restore, topic reset and current-text Word export');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,138 @@
+{
+  "genre": "policy_report",
+  "label": "政策报告",
+  "status": "open",
+  "structure": [
+    "background",
+    "measures",
+    "implementation",
+    "evaluation",
+    "recommendations"
+  ],
+  "sections": {
+    "background": {
+      "discourse_function": "context_setting",
+      "logic_tasks": [
+        "从政策问题或上级要求出发",
+        "交代政策出台的背景与依据",
+        "明确政策目标与适用范围",
+        "避免铺陈与政策无关的背景"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "随着.{0,12}的?(快速|不断)发展",
+          "message": "政策背景应直接交代依据与问题，避免「随着……发展」式空泛开头"
+        }
+      ],
+      "label": "政策背景",
+      "purpose": "交代政策出台的依据与问题",
+      "writing_prompt": "直接从政策问题或上级要求写起，交代背景与依据，明确政策目标与适用范围；不写空泛的开头铺陈。"
+    },
+    "measures": {
+      "discourse_function": "measure_description",
+      "logic_tasks": [
+        "逐条列出政策要点",
+        "每条措施落到可执行的动作",
+        "说明责任主体或执行要求",
+        "不把口号当作措施"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "加大力度|全面加强|扎实推进",
+          "message": "措施应落到可执行的动作，避免口号式表述"
+        }
+      ],
+      "label": "政策措施",
+      "purpose": "逐条列出可执行的政策要点",
+      "writing_prompt": "每条措施落到可执行的动作，说明责任主体或执行要求；不把口号当作措施。"
+    },
+    "implementation": {
+      "discourse_function": "implementation_reporting",
+      "logic_tasks": [
+        "报告已落实的执行动作",
+        "用可核对的进度或数据说明执行情况",
+        "未完成事项如实说明",
+        "不把计划表述为已完成"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "圆满完成|完美收官|胜利完成",
+          "message": "执行情况应可核对，避免总结性套话"
+        }
+      ],
+      "label": "执行情况",
+      "purpose": "报告已落实的执行动作与进度",
+      "writing_prompt": "用可核对的进度或数据说明执行情况，未完成事项如实说明；不把计划表述为已完成。"
+    },
+    "evaluation": {
+      "discourse_function": "effect_reporting",
+      "logic_tasks": [
+        "只报告有依据的成效",
+        "优先给出具体数值或变化",
+        "区分政策效果与其他因素的影响",
+        "不夸大成效"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "取得显著成效|效果显著|成绩斐然",
+          "message": "成效评价应有具体数据支撑，避免套话式评价"
+        }
+      ],
+      "label": "成效评估",
+      "purpose": "报告有依据的政策成效",
+      "writing_prompt": "只报告有依据的成效，优先给出具体数值或变化，区分政策效果与其他因素的影响；不夸大成效。"
+    },
+    "recommendations": {
+      "discourse_function": "recommendation",
+      "logic_tasks": [
+        "针对执行中的真实问题提出建议",
+        "每条建议对应具体措施",
+        "明确建议的责任主体",
+        "不提超出报告范围的宏大建议"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "高度重视|提高认识|加强领导",
+          "message": "建议应落到具体措施，避免「高度重视」式表态"
+        }
+      ],
+      "label": "对策建议",
+      "purpose": "针对执行中的真实问题提出可落地的建议",
+      "writing_prompt": "每条建议对应具体措施并明确责任主体；不提超出报告范围的宏大建议。"
+    }
+  },
+  "language": {
+    "tone": "official",
+    "allow_em_dash": false,
+    "allow_semicolon": false,
+    "quotation_marks": "only_for_official_terms",
+    "suspicious_terms": {
+      "public_management": [
+        "赋能",
+        "抓手",
+        "底层逻辑",
+        "闭环",
+        "穿透",
+        "锚点",
+        "带宽"
+      ],
+      "general_academic": [
+        "赋能",
+        "抓手",
+        "底层逻辑",
+        "闭环"
+      ]
+    },
+    "punctuation_note": "第一部分改造：所有文体默认禁止破折号与分号，旧 allow 配置不再放行（保留字段仅为兼容，运行时不读取）。"
+  },
+  "artifacts": {
+    "table": true,
+    "figure": "data_only",
+    "formula": false,
+    "decorative_image": false
+  },
+  "citation": {
+    "style": "footnote",
+    "required": false
+  }
+}

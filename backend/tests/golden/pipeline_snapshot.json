@@ -1,0 +1,177 @@
+{
+  "pipeline": [
+    {
+      "draft_source": "blocked",
+      "error": "新写作必须选择细分类并使用已确认知识库。",
+      "final_text": ""
+    },
+    {
+      "draft_source": "blocked",
+      "error": "新写作必须选择细分类并使用已确认知识库。",
+      "final_text": ""
+    },
+    {
+      "draft_source": "blocked",
+      "error": "新写作必须选择细分类并使用已确认知识库。",
+      "final_text": ""
+    },
+    {
+      "draft_source": "blocked",
+      "error": "新写作必须选择细分类并使用已确认知识库。",
+      "final_text": ""
+    },
+    {
+      "draft_source": "blocked",
+      "error": "新写作必须选择细分类并使用已确认知识库。",
+      "final_text": ""
+    },
+    {
+      "draft_source": "blocked",
+      "error": "新写作必须选择细分类并使用已确认知识库。",
+      "final_text": ""
+    },
+    {
+      "draft_source": "blocked",
+      "error": "新写作必须选择细分类并使用已确认知识库。",
+      "final_text": ""
+    },
+    {
+      "draft_source": "blocked",
+      "error": "新写作必须选择细分类并使用已确认知识库。",
+      "final_text": ""
+    },
+    {
+      "draft_source": "blocked",
+      "error": "新写作必须选择细分类并使用已确认知识库。",
+      "final_text": ""
+    }
+  ],
+  "rewrite": [
+    {
+      "after_risk": 48,
+      "before_risk": 100,
+      "change_count": 3,
+      "changes": [
+        {
+          "auto": true,
+          "category": "vocabulary",
+          "count": 1,
+          "original": "治理闭环",
+          "reason": "命中替换表（词换词）",
+          "replaced": "治理流程"
+        },
+        {
+          "auto": true,
+          "category": "vocabulary",
+          "count": 1,
+          "original": "赋能",
+          "reason": "命中替换表（词换词）",
+          "replaced": "支持"
+        },
+        {
+          "auto": true,
+          "category": "punctuation",
+          "count": 1,
+          "original": "；",
+          "reason": "分号改为句号",
+          "replaced": "。"
+        }
+      ],
+      "proposed_changes": [
+        {
+          "auto": false,
+          "category": "defensiveness",
+          "count": 1,
+          "original": "在当前口径下",
+          "reason": "无必要防御性限定（建议制：不自动删除）",
+          "suggestion": "将含「在当前口径下」的句子改写为直接陈述，保留必要的研究边界表述"
+        },
+        {
+          "auto": false,
+          "category": "defensiveness",
+          "count": 1,
+          "original": "这并不意味着",
+          "reason": "无必要防御性限定（建议制：不自动删除）",
+          "suggestion": "将含「这并不意味着」的句子改写为直接陈述，保留必要的研究边界表述"
+        },
+        {
+          "auto": false,
+          "category": "vocabulary",
+          "count": 1,
+          "original": "赋能",
+          "reason": "命中用户禁用词（建议制：不自动删除）",
+          "suggestion": "改写「赋能」所在的句子以避开该表达，保持句子完整"
+        }
+      ],
+      "proposed_count": 3,
+      "remaining": {
+        "defensiveness": [
+          {
+            "end": 6,
+            "level": "warning",
+            "message": "‘在当前口径下’可能属于无必要防御性限定，当前章节通常无需主动加入。",
+            "rule_id": "defensive:在当前口径下",
+            "start": 0,
+            "suggestion": "将含「在当前口径下」的句子改写为直接陈述；确认是研究边界时保留原文",
+            "type": "defensive"
+          },
+          {
+            "end": 45,
+            "level": "warning",
+            "message": "‘这并不意味着’可能属于无必要防御性限定，当前章节通常无需主动加入。",
+            "rule_id": "defensive:这并不意味着",
+            "start": 39,
+            "suggestion": "将含「这并不意味着」的句子改写为直接陈述；确认是研究边界时保留原文",
+            "type": "defensive"
+          }
+        ],
+        "sentence_pattern": [
+          {
+            "end": 24,
+            "level": "warning",
+            "message": "高频AI套话",
+            "rule_id": "sentence:ai_cliche_noteworthy",
+            "start": 18,
+            "suggestion": "改写为直接陈述，避免模板化句式",
+            "type": "sentence"
+          }
+        ],
+        "vocabulary": [
+          {
+            "end": 5,
+            "level": "warning",
+            "message": "‘口径’在当前领域中属于高风险抽象表达，建议核对真实语料。",
+            "rule_id": "neologism:口径",
+            "start": 3,
+            "suggestion": "核对真实语料后，替换为领域常用表达",
+            "type": "neologism"
+          }
+        ]
+      },
+      "remaining_total": 4,
+      "text_after": "在当前口径下，技术支持形成治理流程。值得注意的是，模型A的F1值为0.872。这并不意味着结论可以推广。",
+      "text_before": "在当前口径下，技术赋能形成治理闭环；值得注意的是，模型A的F1值为0.872。这并不意味着结论可以推广。"
+    },
+    {
+      "after_risk": 0,
+      "before_risk": 18,
+      "change_count": 1,
+      "changes": [
+        {
+          "auto": true,
+          "category": "punctuation",
+          "count": 1,
+          "original": "；",
+          "reason": "分号改为句号",
+          "replaced": "。"
+        }
+      ],
+      "proposed_changes": [],
+      "proposed_count": 0,
+      "remaining": {},
+      "remaining_total": 0,
+      "text_after": "执行情况已按月核对。未完成事项如实说明。取得显著成效。",
+      "text_before": "执行情况已按月核对；未完成事项如实说明。取得显著成效。"
+    }
+  ]
+}

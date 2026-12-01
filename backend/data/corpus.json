@@ -1,0 +1,21 @@
+[
+  {"phrase":"研究结果表明","domain":"public_management","section":"results","function":"result_report","frequency":982,"quality":0.95,"source":"demo_academic_corpus"},
+  {"phrase":"结果显示","domain":"public_management","section":"results","function":"result_report","frequency":1241,"quality":0.96,"source":"demo_academic_corpus"},
+  {"phrase":"与基准模型相比","domain":"general_academic","section":"results","function":"comparison","frequency":731,"quality":0.93,"source":"demo_academic_corpus"},
+  {"phrase":"两组之间存在显著差异","domain":"general_academic","section":"results","function":"comparison","frequency":615,"quality":0.92,"source":"demo_academic_corpus"},
+  {"phrase":"已有研究主要从以下几个方面展开","domain":"public_management","section":"literature_review","function":"review_opening","frequency":312,"quality":0.90,"source":"demo_academic_corpus"},
+  {"phrase":"现有研究主要形成了三类解释","domain":"public_management","section":"literature_review","function":"review_classification","frequency":227,"quality":0.91,"source":"demo_academic_corpus"},
+  {"phrase":"第一类研究关注","domain":"general_academic","section":"literature_review","function":"review_classification","frequency":1408,"quality":0.94,"source":"demo_academic_corpus"},
+  {"phrase":"第二类研究强调","domain":"general_academic","section":"literature_review","function":"review_classification","frequency":1022,"quality":0.93,"source":"demo_academic_corpus"},
+  {"phrase":"第三类研究从","domain":"general_academic","section":"literature_review","function":"review_classification","frequency":883,"quality":0.92,"source":"demo_academic_corpus"},
+  {"phrase":"已有研究为本文提供了重要基础","domain":"general_academic","section":"literature_review","function":"gap_transition","frequency":522,"quality":0.88,"source":"demo_academic_corpus"},
+  {"phrase":"但对二者关系的讨论仍不充分","domain":"general_academic","section":"literature_review","function":"gap","frequency":203,"quality":0.89,"source":"demo_academic_corpus"},
+  {"phrase":"本文据此提出以下研究问题","domain":"general_academic","section":"research_question","function":"question_transition","frequency":351,"quality":0.92,"source":"demo_academic_corpus"},
+  {"phrase":"本文选取","domain":"general_academic","section":"method","function":"method_opening","frequency":2102,"quality":0.96,"source":"demo_academic_corpus"},
+  {"phrase":"在控制其他变量后","domain":"general_academic","section":"results","function":"regression","frequency":679,"quality":0.94,"source":"demo_academic_corpus"},
+  {"phrase":"替换核心变量后，主要结论保持不变","domain":"general_academic","section":"robustness","function":"robustness","frequency":188,"quality":0.91,"source":"demo_academic_corpus"},
+  {"phrase":"这一结果可能与","domain":"general_academic","section":"discussion","function":"mechanism","frequency":621,"quality":0.90,"source":"demo_academic_corpus"},
+  {"phrase":"从这一角度看","domain":"general_academic","section":"discussion","function":"transition","frequency":812,"quality":0.89,"source":"demo_academic_corpus"},
+  {"phrase":"本研究仍存在以下局限","domain":"general_academic","section":"limitations","function":"limitation_opening","frequency":944,"quality":0.95,"source":"demo_academic_corpus"},
+  {"phrase":"未来研究可进一步考察","domain":"general_academic","section":"limitations","function":"future_work","frequency":736,"quality":0.92,"source":"demo_academic_corpus"}
+]

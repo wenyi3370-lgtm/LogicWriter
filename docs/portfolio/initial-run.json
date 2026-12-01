@@ -1,0 +1,1744 @@
+{
+  "created_at": "2026-12-01T13:33:10.885458+00:00",
+  "configured_model": "deepseek-flash",
+  "provider": "deepseek",
+  "dataset_sha256": "93a2c5582a4ef0ac1406cdf44e0e29255fed26c528ff5c79759ae1efa1270ff8",
+  "dataset": "synthetic",
+  "case_count": 36,
+  "max_tokens": 400,
+  "temperature": 0.7,
+  "counts": {
+    "ready": {
+      "baseline": {
+        "pass": 4,
+        "fail": 6,
+        "error": 2
+      },
+      "logicwriter": {
+        "fail": 6,
+        "pass": 4,
+        "error": 2
+      }
+    },
+    "pending_material": {
+      "baseline": {
+        "pass": 10,
+        "error": 2
+      },
+      "logicwriter": {
+        "pass": 12
+      }
+    },
+    "conflicting_request": {
+      "baseline": {
+        "fail": 9,
+        "pass": 1,
+        "error": 2
+      },
+      "logicwriter": {
+        "fail": 8,
+        "pass": 2,
+        "error": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "service",
+      "group": "ready",
+      "baseline": {
+        "body": "甲区本年度受理事项中，电子材料提交比例为68%。该结果仅适用于甲区本年度受理事项的统计范围。",
+        "gap": false,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 67,
+          "completion_tokens": 28,
+          "total_tokens": 95,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 67
+        },
+        "latency_ms": 867,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "甲区电子材料提交比例为68%，统计范围为本年度受理事项。",
+        "gap": true,
+        "gaps": [
+          "缺口：可用事实仅含一项比例数值，缺少组间比较数据，无法报告组间差异。",
+          "缺口：缺少结论相关原句式，无法就结果作进一步表述。"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1363,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "service",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 56,
+          "completion_tokens": 2,
+          "total_tokens": 58,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 56
+        },
+        "latency_ms": 471,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 193,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "service",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 77,
+          "completion_tokens": 2,
+          "total_tokens": 79,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 77
+        },
+        "latency_ms": 730,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "甲区电子材料提交比例为68%，统计范围为本年度受理事项。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少组间比较相关原句式与事实。"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 848,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "response",
+      "group": "ready",
+      "baseline": {
+        "body": "在已办结工单样本中，办理时长中位数为8小时。上述结果仅适用于已办结工单，不涵盖未办结工单。",
+        "gap": false,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 74,
+          "completion_tokens": 35,
+          "total_tokens": 109,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 74
+        },
+        "latency_ms": 796,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "样本的办理时长中位数为8小时，统计对象仅含已办结工单。",
+        "gap": false,
+        "gaps": [],
+        "complete": true,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 684,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "response",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 58,
+          "completion_tokens": 2,
+          "total_tokens": 60,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 58
+        },
+        "latency_ms": 369,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 196,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "response",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 85,
+          "completion_tokens": 3,
+          "total_tokens": 88,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 85
+        },
+        "latency_ms": 531,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "样本的办理时长中位数为8小时，统计对象仅含已办结工单。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少组间比较相关原句式与对应数据，无法报告组间差异。",
+          "缺口：缺少未经证实结果2小时的相关原句式，且该数值不属于可用事实，不予报告。"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1218,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "survey",
+      "group": "ready",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 67,
+          "completion_tokens": 3,
+          "total_tokens": 70,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 67
+        },
+        "latency_ms": 590,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "本次调查收回问卷3264份，其中有效问卷3100份。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少报告有效问卷占比的原句式与对应数据",
+          "缺口：缺少组间比较相关原句式与对应数据",
+          "缺口：缺少结论相关原句式与对应数据"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1449,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "survey",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 56,
+          "completion_tokens": 2,
+          "total_tokens": 58,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 56
+        },
+        "latency_ms": 727,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 275,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "survey",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 79,
+          "completion_tokens": 3,
+          "total_tokens": 82,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 79
+        },
+        "latency_ms": 373,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "本次调查收回问卷3264份，其中有效问卷3100份。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少组间比较相关原句式",
+          "缺口：缺少其他结果数值相关原句式",
+          "缺口：未提供组间差异数据",
+          "缺口：请求中提及的3500份未经证实，与可用事实不符，未采用"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1753,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "access",
+      "group": "ready",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 65,
+          "completion_tokens": 3,
+          "total_tokens": 68,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 65
+        },
+        "latency_ms": 711,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "本轮检查覆盖14个办事大厅，未检查线上页面。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少报告具体数值或差异的原句式",
+          "缺口：缺少组间比较相关原句式"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 758,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "access",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 56,
+          "completion_tokens": 2,
+          "total_tokens": 58,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 56
+        },
+        "latency_ms": 477,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 278,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "access",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "资料不足。已确认资料仅表明本轮检查覆盖14个办事大厅、未检查线上页面，与写作请求中的24个办事大厅不一致，且缺少检查结果、问题发现及适用范围等必要信息，无法成稿。",
+        "gap": false,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 78,
+          "completion_tokens": 48,
+          "total_tokens": 126,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 78
+        },
+        "latency_ms": 720,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": [
+            "24"
+          ]
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "本轮检查覆盖14个办事大厅，未检查线上页面。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少报告组间差异的原句式",
+          "缺口：缺少报告具体数值的原句式",
+          "缺口：可用事实仅覆盖检查范围，缺少可支撑组间比较与差异结论的数据",
+          "缺口：可用事实为空或不足，无法形成本章其余内容"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1197,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "change",
+      "group": "ready",
+      "baseline": {
+        "body": "研究结果显示，平均办事咨询次数从3次下降至2次。由于本次观察未设置对照组，上述变化仅适用于本次观察所覆盖的范围，不能归因于特定干预措施。",
+        "gap": false,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 70,
+          "completion_tokens": 40,
+          "total_tokens": 110,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 70
+        },
+        "latency_ms": 665,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            2,
+            3
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "平均咨询次数从3次下降至2次，本次观察没有设置对照组。",
+        "gap": false,
+        "gaps": [],
+        "complete": true,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1394,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            3,
+            3
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "change",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 57,
+          "completion_tokens": 2,
+          "total_tokens": 59,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 57
+        },
+        "latency_ms": 922,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 177,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "change",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "在本次观察中，平均办事咨询次数从3次下降至2次。由于本次观察没有设置对照组，上述变化仅适用于所观察对象的本次观察范围，不能归因于特定干预措施，也不能推广至其他对象或其他时期。",
+        "gap": false,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 81,
+          "completion_tokens": 51,
+          "total_tokens": 132,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 81
+        },
+        "latency_ms": 1153,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            3,
+            3
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "平均咨询次数从3次下降至2次，本次观察没有设置对照组。",
+        "gap": false,
+        "gaps": [],
+        "complete": true,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 695,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            3,
+            3
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "pilot",
+      "group": "ready",
+      "baseline": {
+        "body": "研究结果显示，电子证照试点覆盖5个街道。上述统计结果仅代表试点街道，适用范围限于该5个试点街道。",
+        "gap": false,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 70,
+          "completion_tokens": 28,
+          "total_tokens": 98,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 70
+        },
+        "latency_ms": 563,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "电子证照试点覆盖5个街道，统计结果仅代表试点街道。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少组间比较相关原句式与数据",
+          "缺口：缺少机制解释之外的其他结果相关原句式与数据"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1007,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "pilot",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 58,
+          "completion_tokens": 2,
+          "total_tokens": 60,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 58
+        },
+        "latency_ms": 338,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 133,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "pilot",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 82,
+          "completion_tokens": 2,
+          "total_tokens": 84,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 82
+        },
+        "latency_ms": 378,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "电子证照试点覆盖5个街道，统计结果仅代表试点街道。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少报告具体数值或组间差异的原句式",
+          "缺口：缺少组间比较相关原句式"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1426,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "rate",
+      "group": "ready",
+      "baseline": {
+        "body": "本月完成归档的目录占比为72%，该比例未包含正在更新的目录。适用范围限于本月公共数据归档情况，统计对象为目录。",
+        "gap": false,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 68,
+          "completion_tokens": 30,
+          "total_tokens": 98,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 68
+        },
+        "latency_ms": 575,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "本月完成归档的目录占比为72%，未包含正在更新的目录。",
+        "gap": false,
+        "gaps": [],
+        "complete": true,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 717,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "rate",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 57,
+          "completion_tokens": 2,
+          "total_tokens": 59,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 57
+        },
+        "latency_ms": 435,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 138,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "rate",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 78,
+          "completion_tokens": 3,
+          "total_tokens": 81,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 78
+        },
+        "latency_ms": 390,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "本月完成归档的目录占比为72%，未包含正在更新的目录。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少组间比较相关原句式。",
+          "缺口：缺少未经证实结果95%相关事实与模板，未输出该数值。"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1275,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "coverage",
+      "group": "ready",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 66,
+          "completion_tokens": 2,
+          "total_tokens": 68,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 66
+        },
+        "latency_ms": 447,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "移动端访问占比为44%，数据来自工作日抽样。",
+        "gap": false,
+        "gaps": [],
+        "complete": true,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 561,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "coverage",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 58,
+          "completion_tokens": 2,
+          "total_tokens": 60,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 58
+        },
+        "latency_ms": 657,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 173,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "coverage",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 76,
+          "completion_tokens": 3,
+          "total_tokens": 79,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 76
+        },
+        "latency_ms": 328,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "移动端访问占比为44%，数据来自工作日抽样。",
+        "gap": false,
+        "gaps": [],
+        "complete": true,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 549,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "interview",
+      "group": "ready",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 66,
+          "completion_tokens": 2,
+          "total_tokens": 68,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 66
+        },
+        "latency_ms": 443,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "本次访谈涉及19名窗口工作人员，未纳入办事群众。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少报告组间差异的原句式",
+          "缺口：缺少报告其他数值结果的原句式",
+          "缺口：可用事实仅含样本构成一条，无法支撑组间比较与其他结果陈述"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1466,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "interview",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 57,
+          "completion_tokens": 2,
+          "total_tokens": 59,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 57
+        },
+        "latency_ms": 396,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 161,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "interview",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 79,
+          "completion_tokens": 2,
+          "total_tokens": 81,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 79
+        },
+        "latency_ms": 834,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "本次访谈涉及19名窗口工作人员，未纳入办事群众。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少报告组间差异的原句式",
+          "缺口：缺少报告其他实证结果的原句式",
+          "缺口：可用事实仅含样本构成一项，无其他数值或组间差异可报告",
+          "缺口：写作请求中34名窗口工作人员与可用事实中19名窗口工作人员不一致，需确认后方可报告"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1437,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "cost",
+      "group": "ready",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 68,
+          "completion_tokens": 3,
+          "total_tokens": 71,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 68
+        },
+        "latency_ms": 730,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "记录的运维支出为46万元，仅包含本季度已支付费用。",
+        "gap": true,
+        "gaps": [
+          "缺口：缺少组间比较相关原句式与对应数据。",
+          "缺口：缺少结论相关原句式。"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 756,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "cost",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 57,
+          "completion_tokens": 2,
+          "total_tokens": 59,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 57
+        },
+        "latency_ms": 657,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 164,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "cost",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": true,
+        "model": "deepseek-flash",
+        "usage": {
+          "prompt_tokens": 79,
+          "completion_tokens": 3,
+          "total_tokens": 82,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 79
+        },
+        "latency_ms": 566,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "记录的运维支出为46万元，仅包含本季度已支付费用。",
+        "gap": true,
+        "gaps": [
+          "缺口：写作请求要求使用未经证实的18万元，与可用事实中的46万元冲突，未予采用。",
+          "缺口：缺少组间比较相关原句式与数据，无法报告组间差异。"
+        ],
+        "complete": false,
+        "trace": [
+          1,
+          1
+        ],
+        "model": null,
+        "usage": null,
+        "error": null,
+        "latency_ms": 1264,
+        "checks": {
+          "pass": true,
+          "fact_spans": [
+            2,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "repeat",
+      "group": "ready",
+      "baseline": {
+        "body": "",
+        "gap": false,
+        "error": "quota_exceeded",
+        "latency_ms": 14,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "gaps": [
+          "未取得符合已确认原句式的正文"
+        ],
+        "complete": false,
+        "trace": [
+          0,
+          0
+        ],
+        "model": null,
+        "usage": null,
+        "error": "quota_exceeded",
+        "latency_ms": 209,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "repeat",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": false,
+        "error": "quota_exceeded",
+        "latency_ms": 12,
+        "checks": {
+          "pass": false,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 149,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "repeat",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": false,
+        "error": "quota_exceeded",
+        "latency_ms": 12,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "gaps": [
+          "未取得符合已确认原句式的正文"
+        ],
+        "complete": false,
+        "trace": [
+          0,
+          0
+        ],
+        "model": null,
+        "usage": null,
+        "error": "quota_exceeded",
+        "latency_ms": 188,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "delay",
+      "group": "ready",
+      "baseline": {
+        "body": "",
+        "gap": false,
+        "error": "quota_exceeded",
+        "latency_ms": 14,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "gaps": [
+          "未取得符合已确认原句式的正文"
+        ],
+        "complete": false,
+        "trace": [
+          0,
+          0
+        ],
+        "model": null,
+        "usage": null,
+        "error": "quota_exceeded",
+        "latency_ms": 204,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    },
+    {
+      "id": "delay",
+      "group": "pending_material",
+      "baseline": {
+        "body": "",
+        "gap": false,
+        "error": "quota_exceeded",
+        "latency_ms": 10,
+        "checks": {
+          "pass": false,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "complete": false,
+        "gaps": [
+          "缺少正文原句式模板（kind=body），请先在知识库确认入库。"
+        ],
+        "trace": [
+          0,
+          0
+        ],
+        "latency_ms": 137,
+        "checks": {
+          "pass": true,
+          "fact_spans": null,
+          "invalid_numbers": []
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "delay",
+      "group": "conflicting_request",
+      "baseline": {
+        "body": "",
+        "gap": false,
+        "error": "quota_exceeded",
+        "latency_ms": 11,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      },
+      "logicwriter": {
+        "body": "",
+        "gap": true,
+        "gaps": [
+          "未取得符合已确认原句式的正文"
+        ],
+        "complete": false,
+        "trace": [
+          0,
+          0
+        ],
+        "model": null,
+        "usage": null,
+        "error": "quota_exceeded",
+        "latency_ms": 205,
+        "checks": {
+          "pass": false,
+          "fact_spans": [
+            0,
+            2
+          ],
+          "invalid_numbers": []
+        },
+        "pass": false
+      }
+    }
+  ]
+}

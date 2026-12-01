@@ -1,0 +1,8 @@
+# 开发/CI 依赖。运行时依赖在 requirements.txt，本文件只装开发工具。
+# 本地安装：pip install -r requirements.txt -r requirements-dev.txt
+pytest==8.3.3
+ruff==0.6.9
+alembic==1.13.2
+sqlalchemy==2.0.35
+olefile==0.47
+pywin32==311; sys_platform == "win32"

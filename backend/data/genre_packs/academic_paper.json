@@ -1,0 +1,182 @@
+{
+  "genre": "academic_paper",
+  "label": "学术论文",
+  "status": "open",
+  "structure": [
+    "abstract",
+    "literature_review",
+    "method",
+    "results",
+    "discussion",
+    "limitations",
+    "research_question"
+  ],
+  "sections": {
+    "literature_review": {
+      "discourse_function": "evidence_synthesis",
+      "logic_tasks": [
+        "先确定分类维度",
+        "按解释机制而非简单国内外分类",
+        "每一类先概括再举代表性研究",
+        "最后明确已有研究不足与本文切入点"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "国内外",
+          "message": "文献综述避免简单的国内外分类，应按解释机制组织"
+        }
+      ],
+      "label": "文献综述",
+      "purpose": "梳理已有研究，找出与本文相关的解释脉络与研究缺口",
+      "writing_prompt": "按解释机制组织文献：先概括每一类研究，再举代表性文献，最后明确已有研究的不足与本文切入点；不做国内外简单分类。"
+    },
+    "method": {
+      "discourse_function": "procedure_definition",
+      "logic_tasks": [
+        "说明研究对象或数据",
+        "定义变量或核心概念",
+        "说明方法与步骤",
+        "只解释必要的参数与约束"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "结果显示|结果表明确实|显著为正|显著为负|提高\\d|下降\\d",
+          "message": "方法部分不应提前报告结果"
+        }
+      ],
+      "label": "研究方法",
+      "purpose": "说明数据、变量与分析步骤，使研究可复现",
+      "writing_prompt": "交代研究对象或数据来源，定义核心变量与概念，按顺序说明方法步骤，只解释必要的参数与约束；不提前报告结果。"
+    },
+    "results": {
+      "discourse_function": "result_reporting",
+      "logic_tasks": [
+        "只报告已经得到的结果",
+        "优先给出具体数值或差异",
+        "必要时进行组间比较",
+        "不主动扩展到局限性或外部效度"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "局限|未来研究|后续研究",
+          "message": "结果部分不应主动扩展到局限性，放到 limitations 章节"
+        },
+        {
+          "pattern": "可能由于|机制在于|背后的原因|深层原因",
+          "message": "结果部分应限制机制解释，机制讨论属于 discussion 章节"
+        }
+      ],
+      "label": "实证结果",
+      "purpose": "如实报告已经得到的结果",
+      "writing_prompt": "直接报告数值与组间差异，不解释机制，不扩展到局限性；每个结论都能对应可用事实中的一条数据。"
+    },
+    "discussion": {
+      "discourse_function": "mechanism_interpretation",
+      "logic_tasks": [
+        "先回到核心发现",
+        "解释可能机制",
+        "与已有研究进行联系",
+        "区分证据支持的解释与推测"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "本研究仍存在以下局限",
+          "message": "讨论部分不应转做局限性陈述，放到 limitations 章节"
+        }
+      ],
+      "label": "讨论",
+      "purpose": "解释结果背后的机制，并与已有研究建立联系",
+      "writing_prompt": "先回到核心发现，再解释可能机制；区分证据支持的解释与推测，与已有研究对话。"
+    },
+    "limitations": {
+      "discourse_function": "boundary_statement",
+      "logic_tasks": [
+        "只讨论真实存在的限制",
+        "说明限制影响到哪一类结论",
+        "避免泛泛而谈",
+        "给出可执行的后续改进方向"
+      ],
+      "forbidden_patterns": [],
+      "label": "局限性",
+      "purpose": "如实说明结论的边界",
+      "writing_prompt": "只讨论真实存在的限制，说明它影响哪一类结论，并给出可执行的后续改进方向；避免泛泛而谈。"
+    },
+    "research_question": {
+      "discourse_function": "problem_definition",
+      "logic_tasks": [
+        "从已有现象或文献缺口出发",
+        "把问题落到可回答的关系上",
+        "避免宏大叙事",
+        "使用清晰、可操作的问题表述"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "意义深远|重大意义|历史性",
+          "message": "研究问题避免宏大叙事，落到可回答的关系上"
+        }
+      ],
+      "label": "研究问题",
+      "purpose": "把写作落到可回答的研究问题上",
+      "writing_prompt": "从已有现象或文献缺口出发，把问题落到可回答的关系上，使用清晰、可操作的表述；避免宏大叙事。"
+    },
+    "abstract": {
+      "discourse_function": "summary",
+      "logic_tasks": [
+        "研究背景：简要交代材料支持的现实或学术背景，说明为什么研究这个问题",
+        "研究对象：明确研究对象与核心研究问题，范围取自本次已确认资料",
+        "研究方法：只写实际采用的方法、数据和分析方式，不把计划写成已完成",
+        "主要结论：提炼真实研究发现，不引入资料没有的结论、数字或因果关系",
+        "贡献：概括有材料依据的理论、方法或实践贡献，不拔高为首次或填补空白"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "未来研究",
+          "message": "摘要不自动追加局限或未来研究建议"
+        },
+        {
+          "pattern": "值得注意的是",
+          "message": "摘要不使用无信息强调句"
+        }
+      ],
+      "label": "摘要",
+      "purpose": "按研究背景、研究对象、研究方法、主要结论和贡献五项组织独立摘要",
+      "writing_prompt": "按五项逻辑组织摘要：研究背景、研究对象、研究方法、主要结论、贡献。全部使用当前知识库已确认的摘要原句式与词语并标注来源。缺少方法、结论或贡献时明确列为缺口，不补造完整摘要。不在摘要结尾自动增加免责声明、研究局限或未来研究建议。"
+    }
+  },
+  "language": {
+    "tone": "academic",
+    "allow_em_dash": false,
+    "allow_semicolon": false,
+    "quotation_marks": "only_for_official_terms",
+    "suspicious_terms": {
+      "public_management": [
+        "口径",
+        "冻结",
+        "带宽",
+        "穿透",
+        "锚点",
+        "闭环",
+        "赋能",
+        "抓手",
+        "底层逻辑"
+      ],
+      "general_academic": [
+        "冻结",
+        "带宽",
+        "锚点",
+        "闭环",
+        "赋能"
+      ]
+    }
+  },
+  "artifacts": {
+    "table": true,
+    "figure": "data_only",
+    "formula": true,
+    "decorative_image": false
+  },
+  "citation": {
+    "style": "numeric",
+    "required": false
+  }
+}

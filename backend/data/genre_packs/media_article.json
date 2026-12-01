@@ -1,0 +1,85 @@
+{
+  "genre": "media_article",
+  "label": "媒体文章",
+  "status": "open",
+  "structure": [
+    "lead",
+    "body",
+    "closing"
+  ],
+  "sections": {
+    "lead": {
+      "discourse_function": "orientation",
+      "logic_tasks": [
+        "用具体事实交代最重要的一点",
+        "不制造与材料不符的冲突或悬念",
+        "读者不需要背景也能看懂第一段"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "众所周知",
+          "message": "避免无信息开场白"
+        }
+      ],
+      "label": "导语",
+      "purpose": "用最有价值的事实开头，让读者知道文章要讲什么",
+      "writing_prompt": "用材料里最有价值的具体事实开头，交代清楚谁、什么、何时。不制造与材料不符的冲突，不写空泛引子。"
+    },
+    "body": {
+      "discourse_function": "explanation",
+      "logic_tasks": [
+        "围绕一个明确主题组织说明与证据",
+        "区分事实、作者判断和预测",
+        "外部数据给出可追溯来源与时间口径"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "值得注意的是",
+          "message": "避免无信息强调句"
+        }
+      ],
+      "label": "主体",
+      "purpose": "用具体信息和清楚的解释展开主题",
+      "writing_prompt": "围绕一个明确主题展开：先给事实与解释，再给必要的背景。控制术语密度，区分事实、作者判断和预测，外部数据说明来源与时间口径。"
+    },
+    "closing": {
+      "discourse_function": "closure",
+      "logic_tasks": [
+        "收束到与标题和开头一致的结论",
+        "不引入正文没有出现的新结论",
+        "不写空洞展望"
+      ],
+      "forbidden_patterns": [],
+      "label": "收尾",
+      "purpose": "收束全文，与标题和开头保持一致",
+      "writing_prompt": "收束到与标题、开头一致的内容。不引入正文没有的结论，不写空洞展望，不用套话结尾。"
+    }
+  },
+  "language": {
+    "tone": "media",
+    "allow_em_dash": false,
+    "allow_semicolon": false,
+    "quotation_marks": "only_for_real_quotes",
+    "suspicious_terms": {
+      "public_management": [],
+      "general_academic": [
+        "赋能",
+        "闭环",
+        "抓手",
+        "底层逻辑",
+        "心理阀门",
+        "沉默的超载"
+      ]
+    }
+  },
+  "artifacts": {
+    "table": true,
+    "figure": "data_only",
+    "formula": false,
+    "decorative_image": false
+  },
+  "citation": {
+    "style": "inline",
+    "required": false
+  }
+}

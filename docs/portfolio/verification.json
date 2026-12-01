@@ -1,0 +1,23 @@
+{
+  "backend_regression": {
+    "passed": 560,
+    "failures": 0,
+    "environment": "Windows, Python 3.13"
+  },
+  "clean_snapshot": {
+    "focused_backend_checks_passed": 26,
+    "ruff": "passed",
+    "frontend_render": "passed",
+    "isolated_browser_demo": "passed"
+  },
+  "demonstration": {
+    "fixture": "synthetic",
+    "video_seconds": 145.88,
+    "word_captured": true,
+    "edited_export_http": 409
+  },
+  "benchmark": {
+    "paired_cases": 36,
+    "live_model": "deepseek-flash"
+  }
+}

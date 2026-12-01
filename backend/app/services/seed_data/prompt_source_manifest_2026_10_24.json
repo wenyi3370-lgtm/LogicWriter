@@ -1,0 +1,284 @@
+{
+  "inspected_at": "2026-10-24",
+  "method": "GitHub 仓库元数据及固定提交的 Contents API 文件，静态人工审阅",
+  "limitation": "非全球穷举，未进行模型质量对照测试。license 字段为采集时仓库元数据，正式复用仍须按对应文件和许可证履行义务。",
+  "repositories": [
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "commit": "33d3dea41a341b341d4f5da2e8801ae0c89be2b8",
+      "license": "Apache-2.0",
+      "archived": false
+    },
+    {
+      "repo": "iik1/academic_writing_skills",
+      "url": "https://github.com/iik1/academic_writing_skills",
+      "commit": "796920a4d2e124b6e5f704852c791b17c412cd67",
+      "license": "MIT",
+      "archived": false
+    },
+    {
+      "repo": "1EchA/academic-writing",
+      "url": "https://github.com/1EchA/academic-writing",
+      "commit": "d35729517815613432715905064c2e821c4680be",
+      "license": null,
+      "archived": false
+    },
+    {
+      "repo": "cLin-c/paper-skill",
+      "url": "https://github.com/cLin-c/paper-skill",
+      "commit": "d616bf1b1ae17139769713f1a606368af30e355e",
+      "license": "MIT",
+      "archived": false
+    },
+    {
+      "repo": "DawningHanks/news-writing-skill",
+      "url": "https://github.com/DawningHanks/news-writing-skill",
+      "commit": "7274edfac3798fe47f5797bc5bfbf62a7d3fc452",
+      "license": "MIT",
+      "archived": false
+    },
+    {
+      "repo": "DavidLam-oss/wechat-writing-team",
+      "url": "https://github.com/DavidLam-oss/wechat-writing-team",
+      "commit": "23d23f0e8102db03aa60ee183526edc4c54846bd",
+      "license": "MIT",
+      "archived": false
+    },
+    {
+      "repo": "La0bALanG/wechat-article-writer",
+      "url": "https://github.com/La0bALanG/wechat-article-writer",
+      "commit": "f734b897cfde900616c86acaf3dc2b9fc0d0549a",
+      "license": null,
+      "archived": false
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "license": null,
+      "archived": false
+    },
+    {
+      "repo": "wu-yc/LabClaw",
+      "url": "https://github.com/wu-yc/LabClaw",
+      "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+      "license": null,
+      "archived": false
+    },
+    {
+      "repo": "Galaxy-Dawn/claude-scholar",
+      "url": "https://github.com/Galaxy-Dawn/claude-scholar",
+      "commit": "d394fb599ed9e6ea2212a9e6daa864345fe97a26",
+      "license": "MIT",
+      "archived": false
+    },
+    {
+      "repo": "K-Dense-AI/claude-scientific-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "commit": "593377bb048752abb0152deab9fbb1083a6087df",
+      "license": "MIT",
+      "archived": false
+    }
+  ],
+  "files": [
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "path": "marketing/skills/content-creation/SKILL.md",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/33d3dea41a341b341d4f5da2e8801ae0c89be2b8/marketing/skills/content-creation/SKILL.md",
+      "commit": "33d3dea41a341b341d4f5da2e8801ae0c89be2b8",
+      "repo_license": "Apache-2.0",
+      "bytes": 8830,
+      "sha256": "17f0bfd536502a91c760accaa1ae6c0c76c3812973571729664133e282c5dded"
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "path": "marketing/skills/brand-review/SKILL.md",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/33d3dea41a341b341d4f5da2e8801ae0c89be2b8/marketing/skills/brand-review/SKILL.md",
+      "commit": "33d3dea41a341b341d4f5da2e8801ae0c89be2b8",
+      "repo_license": "Apache-2.0",
+      "bytes": 12936,
+      "sha256": "759f29397a908c32521080247292a4e1c52ac01643bea70ccd6e807e86c1fa4b"
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "path": "marketing/skills/draft-content/SKILL.md",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/33d3dea41a341b341d4f5da2e8801ae0c89be2b8/marketing/skills/draft-content/SKILL.md",
+      "commit": "33d3dea41a341b341d4f5da2e8801ae0c89be2b8",
+      "repo_license": "Apache-2.0",
+      "bytes": 4612,
+      "sha256": "0bfe029dcc039ff71a76b0fec3c5d900fba0e447eb9dcd505ab25b14be3577fd"
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "path": "marketing/LICENSE",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/33d3dea41a341b341d4f5da2e8801ae0c89be2b8/marketing/LICENSE",
+      "commit": "33d3dea41a341b341d4f5da2e8801ae0c89be2b8",
+      "repo_license": "Apache-2.0",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "repo": "iik1/academic_writing_skills",
+      "path": "skills/fields/mgmt-field-writing-style_SKILL.md",
+      "url": "https://github.com/iik1/academic_writing_skills/blob/796920a4d2e124b6e5f704852c791b17c412cd67/skills/fields/mgmt-field-writing-style_SKILL.md",
+      "commit": "796920a4d2e124b6e5f704852c791b17c412cd67",
+      "repo_license": "MIT",
+      "bytes": 14220,
+      "sha256": "57976fb13bf91b66fa7968298540b3d6148feffbf3282cad80ea3a245e035105"
+    },
+    {
+      "repo": "iik1/academic_writing_skills",
+      "path": "skills/fields/soc-sci-field-writing-style_SKILL.md",
+      "url": "https://github.com/iik1/academic_writing_skills/blob/796920a4d2e124b6e5f704852c791b17c412cd67/skills/fields/soc-sci-field-writing-style_SKILL.md",
+      "commit": "796920a4d2e124b6e5f704852c791b17c412cd67",
+      "repo_license": "MIT",
+      "bytes": 16881,
+      "sha256": "b02159d0fb48f2344c5fb7090f9d2e8934ad57e92b52ca1b33ef275fcd8dab3f"
+    },
+    {
+      "repo": "iik1/academic_writing_skills",
+      "path": "skills/soc-sci/public-administration-review_SKILL.md",
+      "url": "https://github.com/iik1/academic_writing_skills/blob/796920a4d2e124b6e5f704852c791b17c412cd67/skills/soc-sci/public-administration-review_SKILL.md",
+      "commit": "796920a4d2e124b6e5f704852c791b17c412cd67",
+      "repo_license": "MIT",
+      "bytes": 8455,
+      "sha256": "6f39a92656a1a9da60d583b814f1e21b479d56bbc14f28fd1f6577a96d01c862"
+    },
+    {
+      "repo": "iik1/academic_writing_skills",
+      "path": "reports/public-administration-review_report.txt",
+      "url": "https://github.com/iik1/academic_writing_skills/blob/796920a4d2e124b6e5f704852c791b17c412cd67/reports/public-administration-review_report.txt",
+      "commit": "796920a4d2e124b6e5f704852c791b17c412cd67",
+      "repo_license": "MIT",
+      "bytes": 877,
+      "sha256": "d49a17272308c2bb52fdd4daa7c8d3280ef3792cedd11610a500fc25482be632"
+    },
+    {
+      "repo": "iik1/academic_writing_skills",
+      "path": "reports/mgmt-field-writing-style_report.txt",
+      "url": "https://github.com/iik1/academic_writing_skills/blob/796920a4d2e124b6e5f704852c791b17c412cd67/reports/mgmt-field-writing-style_report.txt",
+      "commit": "796920a4d2e124b6e5f704852c791b17c412cd67",
+      "repo_license": "MIT",
+      "bytes": 331,
+      "sha256": "fb54a9ac3d5b4cd6c02d3727f29b8d3d60120890d3da2d747366f2f22407533d"
+    },
+    {
+      "repo": "iik1/academic_writing_skills",
+      "path": "README.md",
+      "url": "https://github.com/iik1/academic_writing_skills/blob/796920a4d2e124b6e5f704852c791b17c412cd67/README.md",
+      "commit": "796920a4d2e124b6e5f704852c791b17c412cd67",
+      "repo_license": "MIT",
+      "bytes": 12441,
+      "sha256": "2d90542f847ebbd460b2a77035412d4ebc7453e897945fb9688023fd17a21874"
+    },
+    {
+      "repo": "DawningHanks/news-writing-skill",
+      "path": "SKILL.md",
+      "url": "https://github.com/DawningHanks/news-writing-skill/blob/7274edfac3798fe47f5797bc5bfbf62a7d3fc452/SKILL.md",
+      "commit": "7274edfac3798fe47f5797bc5bfbf62a7d3fc452",
+      "repo_license": "MIT",
+      "bytes": 3576,
+      "sha256": "f7eed55437cbcbd609a16a2d7f20e58f9b7e3fb4def397f4be688ad87f0e666b"
+    },
+    {
+      "repo": "DawningHanks/news-writing-skill",
+      "path": "references/standards.md",
+      "url": "https://github.com/DawningHanks/news-writing-skill/blob/7274edfac3798fe47f5797bc5bfbf62a7d3fc452/references/standards.md",
+      "commit": "7274edfac3798fe47f5797bc5bfbf62a7d3fc452",
+      "repo_license": "MIT",
+      "bytes": 10331,
+      "sha256": "05247b8e6a1852304dce182c48df840ccb6d9cc302a1c20820ac450082facf0e"
+    },
+    {
+      "repo": "DavidLam-oss/wechat-writing-team",
+      "path": "skills/wechat-writer/SKILL.md",
+      "url": "https://github.com/DavidLam-oss/wechat-writing-team/blob/23d23f0e8102db03aa60ee183526edc4c54846bd/skills/wechat-writer/SKILL.md",
+      "commit": "23d23f0e8102db03aa60ee183526edc4c54846bd",
+      "repo_license": "MIT",
+      "bytes": 27759,
+      "sha256": "2494bfc09aa9291fafc779edee87fb80373e5df493510868028f00ff9d289789"
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "path": "content-research-writer/SKILL.md",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills/blob/be2a406907dbc61b73e6827ded415c96139d13a2/content-research-writer/SKILL.md",
+      "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "repo_license": null,
+      "bytes": 14244,
+      "sha256": "27eb5c1a0a88a9c1c64f6fcd9c28782e6a6e70d5da43233c4e99ade946f74825"
+    },
+    {
+      "repo": "cLin-c/paper-skill",
+      "path": "SKILL.md",
+      "url": "https://github.com/cLin-c/paper-skill/blob/d616bf1b1ae17139769713f1a606368af30e355e/SKILL.md",
+      "commit": "d616bf1b1ae17139769713f1a606368af30e355e",
+      "repo_license": "MIT",
+      "bytes": 10639,
+      "sha256": "022146312bae25715198af0b7d46efcf6790e062c178535319ef1dd2166acf86"
+    },
+    {
+      "repo": "cLin-c/paper-skill",
+      "path": "citation-integrity.md",
+      "url": "https://github.com/cLin-c/paper-skill/blob/d616bf1b1ae17139769713f1a606368af30e355e/citation-integrity.md",
+      "commit": "d616bf1b1ae17139769713f1a606368af30e355e",
+      "repo_license": "MIT",
+      "bytes": 8855,
+      "sha256": "aedfa09f71c6976c2543788004e68602aa3dacde91ed315d7340aa87f97fdf63"
+    },
+    {
+      "repo": "Galaxy-Dawn/claude-scholar",
+      "path": "skills/nature-writing/SKILL.md",
+      "url": "https://github.com/Galaxy-Dawn/claude-scholar/blob/d394fb599ed9e6ea2212a9e6daa864345fe97a26/skills/nature-writing/SKILL.md",
+      "commit": "d394fb599ed9e6ea2212a9e6daa864345fe97a26",
+      "repo_license": "MIT",
+      "bytes": 7520,
+      "sha256": "f156e70f990df6ec155e25893e6641c2c831a3b9c7d5a3720eea2c4985665bf6"
+    },
+    {
+      "repo": "Galaxy-Dawn/claude-scholar",
+      "path": "skills/citation-verification/SKILL.md",
+      "url": "https://github.com/Galaxy-Dawn/claude-scholar/blob/d394fb599ed9e6ea2212a9e6daa864345fe97a26/skills/citation-verification/SKILL.md",
+      "commit": "d394fb599ed9e6ea2212a9e6daa864345fe97a26",
+      "repo_license": "MIT",
+      "bytes": 7593,
+      "sha256": "c98a1be776ee4301425e01e4ed46488aba293487c8b572de8963cadf805f929a"
+    },
+    {
+      "repo": "K-Dense-AI/claude-scientific-skills",
+      "path": "skills/scientific-writing/SKILL.md",
+      "url": "https://github.com/K-Dense-AI/claude-scientific-skills/blob/593377bb048752abb0152deab9fbb1083a6087df/skills/scientific-writing/SKILL.md",
+      "commit": "593377bb048752abb0152deab9fbb1083a6087df",
+      "repo_license": "MIT",
+      "bytes": 14897,
+      "sha256": "511a2096bebecd8cf0f8212b9d262d37154ae1ba566eb385d93ac968682edbd1"
+    },
+    {
+      "repo": "wu-yc/LabClaw",
+      "path": "skills/general/science-communication/SKILL.md",
+      "url": "https://github.com/wu-yc/LabClaw/blob/df378022e8b0764e5ee07df3e3a03e2fa7c7dd65/skills/general/science-communication/SKILL.md",
+      "commit": "df378022e8b0764e5ee07df3e3a03e2fa7c7dd65",
+      "repo_license": null,
+      "bytes": 1579,
+      "sha256": "439134a351da5b39d9c71a2c635c8e322f2e5e96d86fe79b7df77a9d8efdafab"
+    },
+    {
+      "repo": "1EchA/academic-writing",
+      "path": "zh/SKILL.md",
+      "url": "https://github.com/1EchA/academic-writing/blob/d35729517815613432715905064c2e821c4680be/zh/SKILL.md",
+      "commit": "d35729517815613432715905064c2e821c4680be",
+      "repo_license": null,
+      "bytes": 11881,
+      "sha256": "568c943c03911b5a1d8987c1892313dab2e48a196ee3bced360118c854e2a3a9"
+    },
+    {
+      "repo": "La0bALanG/wechat-article-writer",
+      "path": "SKILL.md",
+      "url": "https://github.com/La0bALanG/wechat-article-writer/blob/f734b897cfde900616c86acaf3dc2b9fc0d0549a/SKILL.md",
+      "commit": "f734b897cfde900616c86acaf3dc2b9fc0d0549a",
+      "repo_license": null,
+      "bytes": 16380,
+      "sha256": "367b23928a056c53c5da7da989a7971070eebbbc07b8d5eeb486ca3097a78dc9"
+    }
+  ]
+}

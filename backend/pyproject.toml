@@ -1,0 +1,18 @@
+[project]
+name = "logicwriter"
+version = "1.0.0"
+description = "逻辑先行 + 真实语料约束 + 规则校验的学术写作 Demo"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+# conftest 需先把 backend 目录加入 sys.path，再导入 app 包（顺序是故意的）
+"tests/conftest.py" = ["E402"]

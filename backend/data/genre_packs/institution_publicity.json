@@ -1,0 +1,102 @@
+{
+  "genre": "institution_publicity",
+  "label": "机构宣传稿",
+  "status": "open",
+  "structure": [
+    "news_lead",
+    "main_body",
+    "background",
+    "closing"
+  ],
+  "sections": {
+    "news_lead": {
+      "discourse_function": "orientation",
+      "logic_tasks": [
+        "交代时间、地点、主体与事件状态",
+        "核对机构名称、职务与成果状态",
+        "预告、进行中与回顾分别用时态"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "反响热烈",
+          "message": "没有反馈数据时不使用效果判断"
+        }
+      ],
+      "label": "消息导语",
+      "purpose": "用一句话说清什么机构在什么时间做了什么",
+      "writing_prompt": "交代时间、地点、主体与事件状态。机构名称、职务、成果状态以确认材料为准，不估算、不把计划写成已达成。"
+    },
+    "main_body": {
+      "discourse_function": "reporting",
+      "logic_tasks": [
+        "优先呈现具体工作、真实人物和可说明价值的细节",
+        "引语必须有原话材料",
+        "奖项、排名与数据必须有来源和时间范围"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "广受好评",
+          "message": "没有反馈数据时不使用效果判断"
+        }
+      ],
+      "label": "主体",
+      "purpose": "呈现具体工作、人物和可说明价值的细节",
+      "writing_prompt": "优先呈现具体工作、真实人物和可说明价值的细节。直接引语必须有原话材料，转述保留原意和归属。数据与奖项写明来源和时间范围。"
+    },
+    "background": {
+      "discourse_function": "context",
+      "logic_tasks": [
+        "背景介绍服务于本次新闻",
+        "不把每篇稿件写成机构总体成绩介绍"
+      ],
+      "forbidden_patterns": [],
+      "label": "背景",
+      "purpose": "为本次报道提供必要的机构背景",
+      "writing_prompt": "背景介绍服务于本次新闻，写与本次事件直接相关的机构背景，不把稿件写成机构总体成绩介绍。"
+    },
+    "closing": {
+      "discourse_function": "closure",
+      "logic_tasks": [
+        "说明后续安排或事件意义，以确认材料为准",
+        "不编造影响、社会评价或领先程度"
+      ],
+      "forbidden_patterns": [
+        {
+          "pattern": "填补空白",
+          "message": "没有证据时不使用首创类断言"
+        }
+      ],
+      "label": "结语",
+      "purpose": "交代后续安排或事件意义",
+      "writing_prompt": "以确认材料为准交代后续安排或事件意义。不编造影响、社会评价、排名或领先程度，区分机构提供的事实与第三方评价。"
+    }
+  },
+  "language": {
+    "tone": "official_publicity",
+    "allow_em_dash": false,
+    "allow_semicolon": false,
+    "quotation_marks": "only_for_real_quotes",
+    "suspicious_terms": {
+      "public_management": [],
+      "general_academic": [
+        "赋能",
+        "闭环",
+        "抓手",
+        "底层逻辑",
+        "心理阀门",
+        "沉默的超载",
+        "首屈一指"
+      ]
+    }
+  },
+  "artifacts": {
+    "table": true,
+    "figure": "data_only",
+    "formula": false,
+    "decorative_image": false
+  },
+  "citation": {
+    "style": "inline",
+    "required": false
+  }
+}

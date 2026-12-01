@@ -1,0 +1,34 @@
+# LogicWriter 反向代理示例（nginx，TLS 终止 + SSE 透传）。
+# 复制到 /etc/nginx/sites-available/logicwriter 并按实际域名/证书路径修改；
+# 证书推荐 certbot --nginx 自动签发与续期。Windows 内网可用 IIS 反代或 Caddy。
+
+server {
+    listen 80;
+    server_name writing.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name writing.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/writing.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/writing.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    # 上传解析的文档上限（应用侧另有 10MB 校验，这里留余量）
+    client_max_body_size 12m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # 写作接口使用 SSE 流式响应：关闭缓冲，避免章节结果被攒包
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 300s;
+        proxy_http_version 1.1;
+    }
+}

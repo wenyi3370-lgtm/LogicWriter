@@ -1,0 +1,26 @@
+# LogicWriter systemd 服务单元（Linux 部署用）。
+# 放到 /etc/systemd/system/logicwriter.service 后：
+#   systemctl daemon-reload && systemctl enable --now logicwriter
+# Windows 进程守护见 deploy/README.md（计划任务/NSSM 两种方式）。
+
+[Unit]
+Description=LogicWriter writing workspace (FastAPI/uvicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 按实际部署路径修改 User/WorkingDirectory；应用必须单进程运行（限流与任务
+# 执行器是进程内存态），不要配置 workers>1。
+User=logicwriter
+WorkingDirectory=/opt/logicwriter/backend
+Environment=LW_LLM_ENABLED=false
+ExecStart=/opt/logicwriter/backend/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+# 日志交给 journald；结构化日志（logicwriter 命名空间）不记正文与密钥
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
