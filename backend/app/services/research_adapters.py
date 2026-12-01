@@ -99,6 +99,7 @@ class Source:
     parse_status: str = "parsed"
     warnings: list = field(default_factory=list)
     bibliographic_metadata: dict = field(default_factory=dict)
+    source_metadata: dict = field(default_factory=dict)
 
 
 class Adapter(Protocol):

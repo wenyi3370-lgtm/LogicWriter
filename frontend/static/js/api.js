@@ -43,6 +43,12 @@ export const API = {
   request(path, method = 'GET', payload) {
     return method === 'GET' ? getJSON('/api/v1' + path) : sendJSON('/api/v1' + path, method, payload);
   },
+  async importSocialSource(body) {
+    const response = await fetch('/api/v1/research/social/import', {method:'POST', body});
+    notifyUnauthorized(response);
+    if (!response.ok) throw new Error(await parseErrorMessage(response, '原文导入失败'));
+    return response.json();
+  },
   async generate(payload) {
     return postJSON('/api/v1/generate', payload);
   },

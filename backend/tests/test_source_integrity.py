@@ -2,7 +2,8 @@
 import pytest
 
 from app.core import request_context
-from app.services import catalog_seed, docx_export, genre_catalog, kb_expression, pipeline, prompt_versions
+from app.services import (academic_writer, catalog_seed, docx_export, genre_catalog, kb_expression,
+                          knowledge_base, llm_writer, pipeline, prompt_versions, source_validation)
 
 
 def test_unmatched_words_never_complete():
@@ -26,6 +27,34 @@ def test_arbitrary_ast_cannot_be_compliant():
 def test_new_generation_requires_category():
     with pytest.raises(ValueError, match="细分类"):
         pipeline.run_section_chain("测试主题", "introduction", "public_management", "", [])
+
+
+def test_multichapter_writer_does_not_use_a_literal_from_another_chapter(monkeypatch):
+    uid = request_context.require_user_id()
+    catalog_seed.ensure_official_catalog()
+    prompt_versions.seed_official_prompts()
+    category = genre_catalog.create_category(uid, "academic", "政策长文测试")["id"]
+    library = knowledge_base.create_library(uid, category, "academic", "公开表达")["id"]
+    sections = {"background": "原有政务窗口设在市政服务中心。", "measures": "申请人可以使用统一门户提交材料。"}
+    for kind, item in [("template", {"kind": "body", "text": text}) for text in sections.values()] + [
+        ("word", {"term": "政务窗口"}),
+    ]:
+        entry = knowledge_base.add_item(uid, library, kind, {**item, "source_title": "公开材料",
+                                                              "source_location": "原文第 1 段"})
+        knowledge_base.confirm_item(uid, entry["id"])
+    def draft(topic, chapter, facts, hits, **kwargs):
+        assert facts == sections[chapter]
+        assert facts in kwargs["kb_block"]
+        assert all(other not in kwargs["kb_block"] for other in sections.values() if other != facts)
+        assert [hit["phrase"] for hit in hits] == [facts]
+        return {"source": "llm", "text": "T1: " + facts}
+    monkeypatch.setattr(llm_writer, "write_draft", draft)
+    result = academic_writer.run_write("便民窗口", "public_management", "policy_report", sections, [], category_id=category)
+    assert {name: row["final_text"] for name, row in result["written"].items()} == sections
+    assert all(row["kb_complete"] for row in result["written"].values())
+    saved_chapter = source_validation.check_text(uid, category, sections["measures"], sections["background"],
+                                                  other_section_facts=(sections["measures"],))
+    assert not saved_chapter["complete"]
 
 
 def test_new_custom_category_inherits_genre_and_reaches_kb_check():

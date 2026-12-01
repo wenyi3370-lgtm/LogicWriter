@@ -8,6 +8,7 @@ const base = process.env.LW_TEST_URL || 'http://127.0.0.1:8915';
 const root = path.resolve(__dirname, '../..');
 const out = path.resolve(process.env.LW_DEMO_OUTPUT || path.join(root, '.agents/portfolio/demo'));
 const record = process.argv.includes('--record');
+const prepareTrial = process.argv.includes('--prepare-trial');
 const pace = record ? 12000 : 0;
 
 async function caption(page, text, anchor) {
@@ -131,6 +132,11 @@ async function run() {
     ]);
     await download.saveAs(path.join(out, 'demo-verified.docx'));
     await caption(page, '校验通过后，下载附有来源的 Word 稿', '#writeSourceCheck');
+    if (prepareTrial) {
+      assert.deepEqual(errors, []);
+      console.log('Trial draft is ready: ' + title + ' (' + id + ')');
+      return;
+    }
     await page.locator('[data-edit-section="main_body"]').fill(lines[1].replace('68%', '93%'));
     await caption(page, '将 68% 改为原文没有提供的 93%', '[data-edit-section="main_body"]');
     if (!(await page.locator('#btnCheckDocument').isVisible())) {

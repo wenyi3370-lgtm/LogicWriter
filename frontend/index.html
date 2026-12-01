@@ -137,7 +137,7 @@
     <section class="page-view" data-view="kb" aria-labelledby="kbTitle" hidden>
       <div class="page-heading"><p class="eyebrow">KNOWLEDGE BASE</p><h1 id="kbTitle" tabindex="-1">每个类别的表达库</h1><p class="page-description">资料、原句式、词语与学习记录按细分类独立保存。已确认的模板与词条才能进入写作，未确认的一律待审。</p></div>
       <div class="library-toolbar"><label for="kbCategoryFilter">细分类</label><select id="kbCategoryFilter" aria-label="选择细分类"></select><button class="ghost" id="btnNewKbLibrary">新建知识库</button><button class="ghost" id="btnNewCategory">新建自建类别</button></div>
-      <details class="card advanced" id="researchPanel"><summary>获取学术与机构资料</summary>
+      <details class="card advanced" id="researchPanel"><summary>获取学术、机构与平台资料</summary>
         <p class="hint">资料暂存于当前细分类。取得全文不等于读完或核验，提取的表达需要逐项确认。</p>
         <label for="researchProvider">来源</label><select id="researchProvider"><option value="crossref">Crossref 题录与摘要</option><option value="semantic_scholar">Semantic Scholar</option><option value="openalex">OpenAlex</option><option value="public_web">机构原始公开链接 / 开放全文</option></select>
         <label for="researchQuery">检索词</label><input id="researchQuery" placeholder="中文或外文标题、关键词">
@@ -145,8 +145,34 @@
         <label for="researchLimit">本次数量上限</label><input id="researchLimit" type="number" min="1" max="20" value="5">
         <div class="inline-actions"><button class="primary compact" id="researchStart">检索或获取</button><button class="ghost" id="researchRefresh">刷新暂存区</button></div>
         <details><summary>导入已上传材料</summary><label for="researchUpload">文档资料库</label><select id="researchUpload"></select><button class="ghost" id="researchImport">保存到当前类别暂存区</button></details>
+        <details><summary>导入平台原文或字幕</summary>
+          <form id="researchSocialForm">
+            <label for="researchSocialPlatform">平台</label><select id="researchSocialPlatform" name="platform">
+              <option value="xiaohongshu">小红书</option><option value="youtube">YouTube</option><option value="douyin">抖音</option><option value="reddit">Reddit</option><option value="x">X</option>
+            </select>
+            <label for="researchSocialLevel">内容类型</label><select id="researchSocialLevel" name="content_level">
+              <option value="post">帖子或视频描述</option><option value="comment">评论</option><option value="subtitle">字幕</option><option value="automatic_transcript">自动转写</option>
+            </select>
+            <label for="researchSocialUrl">单条内容原链接</label><input id="researchSocialUrl" name="original_url" type="url" maxlength="2000" placeholder="请先打开短链接，再粘贴原文地址" required>
+            <div class="inline-actions"><button type="button" class="ghost" id="researchSocialPreview">查看公开题录</button></div>
+            <p class="hint" id="researchSocialMetadata" aria-live="polite"></p>
+            <label for="researchSocialFile">有权使用的原文文件</label><input id="researchSocialFile" name="file" type="file" accept=".txt,.srt,.vtt" required>
+            <p class="hint">帖子和评论使用 TXT，字幕或自动转写使用 SRT 或 VTT。文件上限 1 MB。</p>
+            <details><summary>补充来源字段</summary>
+              <label for="researchSocialTitle">标题</label><input id="researchSocialTitle" name="title" maxlength="300">
+              <label for="researchSocialAuthor">作者或发布账号</label><input id="researchSocialAuthor" name="author" maxlength="200">
+              <label for="researchSocialDate">原发布时间</label><input id="researchSocialDate" name="published_at" maxlength="60">
+              <label for="researchSocialLanguage">语言</label><input id="researchSocialLanguage" name="language" maxlength="35" placeholder="例如 zh-CN">
+              <div id="researchSocialCommentFields" hidden>
+                <label for="researchSocialComment">评论编号（原链接无评论编号时填写）</label><input id="researchSocialComment" name="comment_id" maxlength="128">
+                <label for="researchSocialParent">原帖编号（X 回复）</label><input id="researchSocialParent" name="parent_id" maxlength="128">
+              </div>
+            </details>
+            <button type="submit" class="primary compact">导入到当前类别</button>
+          </form>
+        </details>
         <p id="researchStatus" class="hint" aria-live="polite"></p><div id="researchJobs"></div><div id="researchSources"></div>
-        <section id="researchPreview" hidden><h3 id="researchPreviewTitle"></h3><p id="researchMetadata" class="hint"></p><pre id="researchText" style="white-space:pre-wrap;max-height:300px;overflow:auto"></pre><div id="researchAttachments"></div>
+        <section id="researchPreview" hidden><h3 id="researchPreviewTitle"></h3><p id="researchMetadata" class="hint"></p><a id="researchOriginalLink" class="text-button" hidden>下载原始副本</a><pre id="researchText" style="white-space:pre-wrap;max-height:300px;overflow:auto"></pre><div id="researchPositions"></div><div id="researchAttachments"></div>
           <label for="researchLibrary">候选进入哪个库</label><select id="researchLibrary"></select><button class="ghost" id="researchExtract">提取候选并保存来源</button>
           <p class="hint">核对原文后勾选需要确认的条目。自动提取不会自动确认。</p><div id="researchCandidates" style="max-height:360px;overflow:auto"></div><button class="primary compact" id="researchConfirm">确认所选条目</button>
           <details><summary>用已确认原句式填槽试写</summary><label for="researchTemplate">已确认模板</label><select id="researchTemplate"></select><p class="hint">填写模板开放的事实槽，内容须出自本次确认资料。</p><div id="researchSlotFields"></div><button class="ghost" id="researchCompose">填槽并展示来源</button><div id="researchComposed" aria-live="polite"></div></details>

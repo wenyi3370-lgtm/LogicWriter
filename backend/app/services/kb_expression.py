@@ -131,6 +131,13 @@ def build_generation_block(templates: List[Dict[str, Any]], words: List[Dict[str
     return "\n".join(lines + [""] + word_lines + [""] + fact_lines + [""] + rules), numbered
 
 
+def templates_for_section(templates: list[dict], facts: str, other_section_facts: tuple[str, ...]) -> list[dict]:
+    """Keep flexible expressions and exclude verbatim statements assigned to other chapters."""
+    return [item for item in templates if parse_slots(item["text"])
+            or item["text"] in facts
+            or not any(item["text"] in block for block in other_section_facts)]
+
+
 def parse_controlled_output(text: str, numbered_templates: List[Dict[str, Any]],
                             words: List[Dict[str, Any]],
                             libraries: List[Dict[str, Any]],

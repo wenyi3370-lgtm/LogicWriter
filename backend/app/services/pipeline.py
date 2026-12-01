@@ -164,6 +164,7 @@ def _kb_prepare(
     document_type: str,
     facts: str,
     extra_library_ids: list[str] | None,
+    other_section_facts: tuple[str, ...] = (),
 ) -> tuple[Dict[str, Any], Dict[str, Any]]:
     """知识库受控模式前置：分层提示词组合 + 受控填槽块（含空库门禁）。"""
     from app.core import request_context
@@ -176,7 +177,7 @@ def _kb_prepare(
                       "institution_publicity": "institutional"}.get(document_type)
     if composed["category"]["genre_id"] != expected_genre:
         raise kb_expression.KBGapError("写作文体与细分类不一致，请重新选择。")
-    kb_info = composition.build_kb_block(composed, section, document_type, facts)
+    kb_info = composition.build_kb_block(composed, section, document_type, facts, other_section_facts)
     system_layers = [
         *composed["system_layers"],
         composed["genre_block"],
@@ -198,6 +199,7 @@ def run_section_chain(
     writing_skill: dict | None = None,
     category_id: str = "",
     extra_library_ids: list[str] | None = None,
+    other_section_facts: tuple[str, ...] = (),
 ) -> Dict[str, Any]:
     """执行单章写作链路：plan → retrieve → draft → lint → (repair) → revise。
 
@@ -217,10 +219,10 @@ def run_section_chain(
     composed: Dict[str, Any] | None = None
     kb_info: Dict[str, Any] | None = None
     if kb_mode:
-        composed, kb_info = _kb_prepare(category_id, section, document_type, facts, extra_library_ids)
+        composed, kb_info = _kb_prepare(category_id, section, document_type, facts, extra_library_ids, other_section_facts)
     language_rules, logic, hits = _plan_and_retrieve(topic, section, facts, domain, structure, pack)
     hits = [{"phrase": t["text"], "source": t.get("source_title", "")}
-            for t in composed["kb_context"]["templates"]]
+            for t in kb_expression.templates_for_section(composed["kb_context"]["templates"], facts, other_section_facts)]
     # 迭代 1 LLM 壳：按配置选择模型稿或模板稿；产出必须继续走规则链，不绕过
     draft_info = llm_writer.write_draft(
         topic,

@@ -1,12 +1,12 @@
 """Authenticated read-only acquisition and explicit local confirmation."""
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, Response, UploadFile
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 
 from app.api.deps import current_user
 from app.repositories import workspace_repository as store
 from app.repositories.db import ACCESS_LOCK
-from app.services import knowledge_base, research, research_adapters, source_validation
+from app.services import knowledge_base, research, research_adapters, social_sources, source_validation
 
 router = APIRouter(prefix="/api/v1/research", tags=["资料获取"])
 
@@ -36,6 +36,11 @@ class UploadInput(Input):
     category_id: str = Field(min_length=1, max_length=80)
     upload_id: str = Field(min_length=1, max_length=100)
     original_url: str = Field(default="", max_length=2000)
+
+
+class SocialPreviewInput(Input):
+    platform: str = Field(max_length=20)
+    original_url: str = Field(min_length=1, max_length=2000)
 
 
 class ValidationInput(Input):
@@ -114,6 +119,41 @@ def upload(req: UploadInput, user: dict = Depends(current_user)) -> dict:
     return checked(research.import_upload, user["id"], req.category_id, req.upload_id, req.original_url)
 
 
+@router.post("/social/preview")
+def social_preview(req: SocialPreviewInput, _: dict = Depends(current_user)) -> dict:
+    try:
+        return social_sources.public_preview(req.platform, req.original_url)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from None
+
+
+@router.post("/social/import")
+def social_import(
+    category_id: str = Form(min_length=1, max_length=80),
+    platform: str = Form(max_length=20),
+    content_level: str = Form(max_length=25),
+    original_url: str = Form(min_length=1, max_length=2000),
+    title: str = Form("", max_length=300),
+    author: str = Form("", max_length=200),
+    published_at: str = Form("", max_length=60),
+    language: str = Form("", max_length=35),
+    comment_id: str = Form("", max_length=128),
+    parent_id: str = Form("", max_length=128),
+    file: UploadFile = File(...),
+    user: dict = Depends(current_user),
+) -> dict:
+    try:
+        source = social_sources.from_copy(platform, content_level, original_url, title, author,
+                                          published_at, language, comment_id, parent_id,
+                                          file.filename or "", file.file.read(social_sources.MAX_IMPORT_BYTES + 1))
+    except UnicodeError:
+        raise HTTPException(400, "请使用 UTF-8 编码保存原文文件。") from None
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from None
+    saved = checked(research.save_source, user["id"], category_id, source)
+    return checked(research.preview, user["id"], saved["id"])
+
+
 @router.get("/sources/{source_id}")
 def preview(source_id: str, user: dict = Depends(current_user)) -> dict:
     return checked(research.preview, user["id"], source_id)
@@ -123,7 +163,8 @@ def preview(source_id: str, user: dict = Depends(current_user)) -> dict:
 def original(source_id: str, user: dict = Depends(current_user)) -> Response:
     import base64
     source = checked(research._get, "research_sources", user["id"], source_id)
-    extension = "pdf" if "pdf" in source["mime"] else "html" if "html" in source["mime"] else "bin"
+    extension = {"application/pdf": "pdf", "text/html": "html", "text/plain": "txt", "text/vtt": "vtt",
+                 "application/x-subrip": "srt", "application/json": "json"}.get(source["mime"].split(";")[0], "bin")
     return Response(base64.b64decode(source["raw"]), media_type="application/octet-stream",
                     headers={"Content-Disposition": f'attachment; filename="source-{source_id}.{extension}"'})
 
@@ -174,4 +215,10 @@ def compose(req: ComposeInput, user: dict = Depends(current_user)) -> dict:
                      source["text"], content.get("kind", "body"))
     result["fact_source"] = {"id": req.source_id, "hash": source["content_hash"],
                              "basis": "user_confirmed_material", "verification_status": source["verification_status"]}
+    if source["content_level"] in {"subtitle", "automatic_transcript"}:
+        for mapping in result["source_mapping"]:
+            for slot in mapping["fact_slot_source_map"].values():
+                start = slot["start"]
+                if start >= 0:
+                    slot["timed_locations"] = research.timed_locations(source, start, start + len(slot["value"]))
     return result

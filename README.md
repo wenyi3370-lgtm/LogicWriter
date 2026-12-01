@@ -8,6 +8,8 @@
 | 产品设计 | [项目案例与关键取舍](docs/portfolio/README.md) |
 | 真实模型对比 | [36 条配对测评、失败样本与复跑命令](docs/portfolio/EVALUATION.md) |
 | 质量迭代 | [三个失败案例的复现、修复和复测](docs/portfolio/BADCASES.md) |
+| 平台资料 | [五个平台的原文副本导入、题录实测与直连条件](docs/PLATFORM_SOURCES.md) |
+| 长文与试用 | [公开政策五章测评](docs/portfolio/LONGFORM.md) · [试用任务和准备方式](docs/portfolio/BETA_TRIAL.md) |
 
 ## 本地启动
 

@@ -135,12 +135,14 @@ def kb_section_kind(section: str, document_type: str) -> str:
 
 
 def build_kb_block(composed: Dict[str, Any], section: str, document_type: str,
-                   facts: str) -> Dict[str, Any]:
+                   facts: str, other_section_facts: tuple[str, ...] = ()) -> Dict[str, Any]:
     """受控填槽提示词块与前置门禁（空库/缺模板/缺词 → KBGapError）。"""
     kb_context = composed["kb_context"]
     kind = kb_section_kind(section, document_type)
     kind_label = {"abstract": "摘要", "transition": "过渡段"}.get(kind, "正文")
-    templates = kb_expression.require_templates(kb_context["templates"], kind, kind_label)
+    templates = kb_expression.require_templates(
+        kb_expression.templates_for_section(kb_context["templates"], facts, other_section_facts), kind, kind_label,
+    )
     words = kb_expression.require_words(kb_context["words"])
     fact_slots = kb_expression.register_fact_slots(facts)
     block, numbered = kb_expression.build_generation_block(templates, words, fact_slots)

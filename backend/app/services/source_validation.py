@@ -21,10 +21,12 @@ def digest(doc: dict, title: str) -> str:
 
 
 def check_text(user_id: str, category_id: str, text: str, facts: str = "",
-               kind: str = "body", extra_library_ids: list | None = None) -> dict:
+               kind: str = "body", extra_library_ids: list | None = None,
+               other_section_facts: tuple[str, ...] = ()) -> dict:
     genre_catalog.get_category(user_id, category_id)
     context = knowledge_base.confirmed_context(user_id, category_id, extra_library_ids)
     templates = kb_expression.select_templates(context["templates"], kind)
+    templates = kb_expression.templates_for_section(templates, facts, other_section_facts)
     numbered = [{**t, "number": n} for n, t in enumerate(templates, 1)]
     lines = []
     for _, _, sentence in source_sentences(text.strip()):

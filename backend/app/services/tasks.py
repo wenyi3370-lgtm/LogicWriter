@@ -182,12 +182,14 @@ def _run(task_id: str, flag: threading.Event) -> None:
                 if flag.is_set():
                     raise Cancelled()
                 label = pack["sections"][name].get("label", name)
+                other_section_facts = tuple(req["sections"][other] for other in ordered if other != name)
                 if name in written:
                     from app.services import source_validation, composition
                     checked = source_validation.check_text(record["user_id"], req["category_id"],
                         written[name]["final_text"], req["sections"][name],
-                        composition.kb_section_kind(name, req["document_type"]), req.get("extra_library_ids", []))
-                    if checked["complete"]:
+                        composition.kb_section_kind(name, req["document_type"]), req.get("extra_library_ids", []),
+                        other_section_facts)
+                    if checked["complete"] and not written[name].get("kb_gaps"):
                         written[name].update(source_mapping=checked["source_mapping"], kb_complete=True, kb_gaps=[])
                         _publish(task_id, "chapter_final", {"section": name, "result": written[name]})
                         continue
@@ -196,7 +198,8 @@ def _run(task_id: str, flag: threading.Event) -> None:
                 result = pipeline.run_section_chain(req["topic"], name, req["domain"], req["sections"][name],
                                                     req["negative_constraints"], req["document_type"], pack=pack,
                                                     category_id=req.get("category_id", ""),
-                                                    extra_library_ids=req.get("extra_library_ids", []))
+                                                    extra_library_ids=req.get("extra_library_ids", []),
+                                                    other_section_facts=other_section_facts)
                 if flag.is_set():
                     raise Cancelled()
                 written[name] = result

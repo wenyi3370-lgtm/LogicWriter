@@ -54,10 +54,17 @@ def save_source(user_id: str, category_id: str, source: Source) -> dict:
     if source.content_level not in LEVELS:
         raise ValueError("未知内容层级。")
     payload = asdict(source)
+    if not source.source_metadata:
+        # Keep the same identity and content fingerprint for existing adapters.
+        payload.pop("source_metadata")
     payload["content_hash"] = _hash(source.text)
     payload["raw_hash"] = hashlib.sha256(base64.b64decode(source.raw)).hexdigest()
     # Immutable revisions. Dedupe includes user/category and does not leak existence.
     identity = source.external_id.lower().removeprefix("https://doi.org/") or source.url
+    if source.source_metadata.get("capture_method") == "user_copy":
+        identity = f"{source.provider}:{source.content_level}:{source.external_id}"
+        if source.content_level in {"subtitle", "automatic_transcript"}:
+            identity += ":" + source.language.lower()
     payload["identity"] = identity
     record_id = "rs_" + _hash(json.dumps([user_id, category_id, identity, payload], sort_keys=True))[:40]
     with ACCESS_LOCK:
@@ -247,6 +254,11 @@ def import_upload(user_id: str, category_id: str, upload_id: str, original_url: 
         parse_status="partial" if any("未提取到文字" in w for w in data.get("warnings", [])) else "parsed"))
 
 
+def timed_locations(source: dict, start: int, end: int) -> list[str]:
+    return [position["locator"] for position in source["positions"] if "start_seconds" in position
+            and start < position["end"] and end > position["start"]]
+
+
 def extract(user_id: str, source_id: str, library_id: str) -> dict:
     # A source version can be imported once per target library, even after retries.
     with ACCESS_LOCK:
@@ -278,12 +290,16 @@ def extract(user_id: str, source_id: str, library_id: str) -> dict:
             if not found:
                 continue
             start, end, excerpt = found
+            locations = timed_locations(source, start, end)
+            source_location = f"{source['url']}#字符{start}-{end}"
+            if locations:
+                source_location = "；".join([source["url"], *locations])
             item = knowledge_base.add_item(user_id, library_id, candidate["type"], {
                 **content, "source_title": source["title"], "source_id": source_id, "source_hash": source["content_hash"],
                 "source_version": source["version"], "source_url": source["url"], "source_excerpt": excerpt,
                 "source_position": {"start": start, "end": end},
                 "source_snapshot": {k: source[k] for k in ("text", "title", "url", "content_hash", "version")},
-                "source_location": f"{source['url']}#字符{start}-{end}", "created_via": "research"},
+                "source_location": source_location, "created_via": "research"},
                 item_id="kbi_" + _hash(source_id + library_id + json.dumps(candidate, sort_keys=True))[:40])
             result["candidate_ids"].append(item["id"])
         source["imports"][library_id] = result

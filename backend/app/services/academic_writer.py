@@ -61,6 +61,7 @@ def run_write(
             pack=pack,
             category_id=category_id,
             extra_library_ids=extra_library_ids,
+            other_section_facts=tuple(sections[other] for other in ordered if other != name),
         )
 
     ast_doc, problems = document_ast.build_ast(
@@ -132,6 +133,7 @@ def run_write_stream(
             pack=pack,
             category_id=category_id,
             extra_library_ids=extra_library_ids,
+            other_section_facts=tuple(sections[other] for other in ordered if other != name),
         )
         yield ("chapter_final", {"section": name, "result": written[name]})
 

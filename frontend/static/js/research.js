@@ -50,7 +50,17 @@ async function preview(id) {
   el('researchPreview').dataset.sourceId = id;
   el('researchPreviewTitle').textContent = s.title;
   el('researchMetadata').textContent = `${s.provider} · ${s.url} · ${s.authors.join('、')} · ${s.publisher || '发布主体未登记'} · ${s.published_at || '发布时间未取得'} · ${levels[s.content_level]} · ${parses[s.parse_status] || s.parse_status} · 未独立核验 · ${s.publication_role === 'unknown' ? '原始发布或转载尚未核对' : s.publication_role}`;
+  if (s.source_metadata?.parent_external_id) el('researchMetadata').textContent += ' · 原帖 ' + s.source_metadata.parent_external_id;
+  const original = el('researchOriginalLink');
+  original.href = '/api/v1/research/sources/' + encodeURIComponent(id) + '/original';
+  original.hidden = s.source_metadata?.capture_method !== 'user_copy';
   el('researchText').textContent = (s.warnings || []).join('\n') + '\n' + (s.text || '仅取得题录，没有摘要或全文。');
+  const cues = (s.positions || []).filter(p => typeof p.start_seconds === 'number');
+  el('researchPositions').innerHTML = cues.length
+    ? `<details><summary>查看字幕时间位置（${cues.length} 段）</summary>`
+      + cues.slice(0, 100).map(p => `<p>${esc(p.locator)} · ${esc(p.text)}</p>`).join('')
+      + (cues.length > 100 ? '<p class="hint">此处展示前 100 段，完整时间位置见原始副本。</p>' : '') + '</details>'
+    : '';
   el('researchAttachments').innerHTML = (s.attachments || []).filter(a => a.url).map(a => `<button class="text-button" data-acquire-url="${esc(a.url)}">选择获取 ${esc(a.url)}${a.version ? ' · ' + esc(versions[a.version] || a.version) + ' · ' + esc(a.license || '该版本许可未取得') : ''}</button>`).join('');
   el('researchCandidates').innerHTML = '';
   el('researchComposed').textContent = '';
@@ -78,6 +88,23 @@ function slotFields() {
   const t = confirmedTemplates.find(i => i.id === el('researchTemplate').value);
   const names = [...new Set([...(t?.content.text || '').matchAll(/【([^】]+)】|\{\{([^}]+)\}\}/g)].map(m => m[1] || m[2]))];
   el('researchSlotFields').innerHTML = names.map((name,i) => `<label for="researchSlot${i}">${esc(name)}</label><input id="researchSlot${i}" data-slot-name="${esc(name)}" autocomplete="off">`).join('');
+}
+
+function socialFormState() {
+  const platform = el('researchSocialPlatform').value;
+  const type = el('researchSocialLevel');
+  for (const option of type.options) {
+    option.disabled = !['youtube','douyin'].includes(platform) && ['subtitle','automatic_transcript'].includes(option.value);
+  }
+  if ([...type.options].some(option => option.value === type.value && option.disabled)) type.value = 'post';
+  const comment = type.value === 'comment';
+  el('researchSocialCommentFields').hidden = !comment;
+  el('researchSocialComment').disabled = !comment || platform === 'x';
+  el('researchSocialParent').disabled = !comment || platform !== 'x';
+  el('researchSocialPreview').hidden = !['youtube','reddit','x'].includes(platform) || comment;
+  el('researchSocialMetadata').textContent = el('researchSocialPreview').hidden
+    ? '从平台取得有权使用的原文后，可导入副本并保留原链接。'
+    : '';
 }
 
 export function initResearch() {
@@ -111,6 +138,39 @@ export function initResearch() {
   el('researchImport').addEventListener('click', safe(async () => {
     const s = await call('/sources/from-upload','POST',{category_id:category(), upload_id:el('researchUpload').value}); await refresh(); await preview(s.id);
   }));
+  for (const id of ['researchSocialPlatform','researchSocialLevel','researchSocialUrl']) {
+    el(id).addEventListener('change', socialFormState);
+  }
+  socialFormState();
+  el('researchSocialPreview').addEventListener('click', safe(async () => {
+    const platform = el('researchSocialPlatform').value;
+    const link = el('researchSocialUrl').value;
+    el('researchSocialMetadata').textContent = '正在查看公开题录…';
+    try {
+      const info = await call('/social/preview','POST',{platform, original_url:link});
+      if (platform !== el('researchSocialPlatform').value || link !== el('researchSocialUrl').value) return;
+      el('researchSocialMetadata').textContent = [info.title, info.author, '仅预览题录，未保存'].filter(Boolean).join(' · ');
+    } catch (e) {
+      if (platform === el('researchSocialPlatform').value && link === el('researchSocialUrl').value) {
+        el('researchSocialMetadata').textContent = e.message;
+      }
+    }
+  }));
+  el('researchSocialForm').addEventListener('submit', safe(async e => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    data.set('category_id', category());
+    const button = e.currentTarget.querySelector('button[type=submit]');
+    button.disabled = true;
+    try {
+      const source = await API.importSocialSource(data);
+      await refresh();
+      if (source.category_id === category()) await preview(source.id);
+      el('researchStatus').textContent = '原始副本已暂存，可核对原文并提取候选。';
+    } finally {
+      button.disabled = false;
+    }
+  }));
   el('researchExtract').addEventListener('click', safe(async () => {
     const result = await call('/sources/' + sourceId + '/extract','POST',{library_id:el('researchLibrary').value});
     const ids = new Set([result.material_id,...result.candidate_ids]);
@@ -134,6 +194,9 @@ export function initResearch() {
     el('researchComposed').dataset.complete = String(result.complete);
     el('researchComposed').innerHTML = `<p><strong>${result.complete ? '表达与来源检查通过' : '仍有缺口'}</strong></p><p>${esc(result.body)}</p>` +
       result.gaps.map(g=>`<p class="hint">${esc(g)}</p>`).join('') +
-      result.source_mapping.map(m=>`<details open><summary>第${m.sentence_id}句来源</summary><p>原句式 ${esc(m.original_template)}</p><p>来源 ${esc(m.source_document)} · ${esc(m.source_location)}</p><p>事实槽 ${esc(Object.entries(m.slot_values).map(([k,v])=>k+' = '+v).join('、'))}</p><p class="hint">固定表达沿用已确认原句式，事实来自本次确认资料，尚未独立核验。</p></details>`).join('');
+      result.source_mapping.map(m=>`<details open><summary>第${m.sentence_id}句来源</summary><p>原句式 ${esc(m.original_template)}</p><p>来源 ${esc(m.source_document)} · ${esc(m.source_location)}</p><p>事实槽 ${esc(Object.entries(m.slot_values).map(([k,v])=>k+' = '+v).join('、'))}</p>`
+        + Object.entries(m.fact_slot_source_map || {}).filter(([, place]) => place.timed_locations?.length)
+          .map(([slot, place]) => `<p>${esc(slot)} · ${esc(place.timed_locations.join('、'))}</p>`).join('')
+        + '<p class="hint">固定表达沿用已确认原句式，事实来自本次确认资料，尚未独立核验。</p></details>').join('');
   }));
 }

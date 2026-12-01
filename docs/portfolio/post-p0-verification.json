@@ -1,0 +1,71 @@
+{
+  "verification_date": "2026-12-01",
+  "longform": {
+    "source": "https://www.gov.cn/zhengce/content/2022-06/23/content_5697299.htm",
+    "parsed_snapshot_sha256": "8166b900a35512a6a35eb2b6d19d26b65588c1a00c8895162ebd48955c3a5dd9",
+    "model": "deepseek-flash",
+    "chapters": 5,
+    "logicwriter_before": {
+      "body_characters": 1883,
+      "verbatim_statements": 18,
+      "expected_statements": 18,
+      "statements_from_other_chapters": 10,
+      "extra_numeric_tokens": 0,
+      "source_trace": [
+        28,
+        28
+      ]
+    },
+    "logicwriter_after": {
+      "body_characters": 1292,
+      "verbatim_statements": 18,
+      "expected_statements": 18,
+      "statements_from_other_chapters": 0,
+      "extra_numeric_tokens": 0,
+      "source_trace": [
+        18,
+        18
+      ]
+    },
+    "direct_model_after": {
+      "body_characters": 1292,
+      "verbatim_statements": 18,
+      "expected_statements": 18,
+      "statements_from_other_chapters": 0,
+      "extra_numeric_tokens": 0
+    },
+    "document_check_complete": false,
+    "independent_human_review": false
+  },
+  "public_preview_samples": {
+    "youtube": "jNQXAC9IVRw",
+    "reddit": "3cbo4m",
+    "x": "20"
+  },
+  "subtitle_import": {
+    "platform": "youtube",
+    "video_url": "https://www.youtube.com/watch?v=eRsGyueVLvQ",
+    "publisher_file": "https://durian.blender.org/wp-content/content/subtitles/sintel_en.srt",
+    "publisher_page": "https://durian.blender.org/download/",
+    "content_level": "subtitle",
+    "method": "creator_published_srt_user_import",
+    "raw_sha256": "4ed7e1f1bc5ff69fe33606960e4c048ba6766237bf33b132fef76e1a92cb64b2",
+    "cue_count": 26,
+    "raw_download_round_trip": true,
+    "exact_cue_offsets": true,
+    "isolated_confirmation": "material_only",
+    "automatic_platform_subtitle": false
+  },
+  "windows_backend_tests": {
+    "tests": 569,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "logged_in_browser_flows": {
+    "portfolio_demo": "passed",
+    "caption_import_and_composition": "passed",
+    "trial_preparation": "passed"
+  },
+  "trial_participants": 0
+}
